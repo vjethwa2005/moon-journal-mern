@@ -1,0 +1,157 @@
+
+.luna-widget {
+  position: fixed !important;
+  right: 24px;
+  bottom: 24px;
+  z-index: 99999;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  pointer-events: none;
+}
+
+/* Floating message bubble */
+.luna-floating-message {
+  position: relative;
+  width: 245px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 15px 36px 15px 17px;
+
+  background: #ffffff;
+  border: 1px solid #e8e5df;
+  border-radius: 17px 17px 5px 17px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.09);
+
+  pointer-events: auto;
+  animation: luna-appear 0.35s ease-out;
+}
+
+.luna-message-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.luna-message-name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #171717;
+}
+
+.luna-message-name span {
+  color: #c6a12f;
+}
+
+.luna-message-text {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #575757;
+}
+
+.luna-message-close {
+  position: absolute;
+  top: 9px;
+  right: 11px;
+
+  padding: 2px 4px;
+  background: transparent;
+  border: none;
+
+  color: #999;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.luna-message-close:hover {
+  color: #171717;
+}
+
+/* Floating moon button */
+.luna-widget-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  padding: 0;
+
+  background: #FFD64E;
+  color: #171717;
+
+  border: 1.5px solid #171717;
+  border-radius: 50%;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  pointer-events: auto;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.luna-widget-trigger:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.16);
+}
+
+.luna-widget-trigger svg {
+  display: block;
+}
+
+@keyframes luna-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .luna-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .luna-floating-message {
+    width: 225px;
+  }
+
+  .luna-widget-trigger {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .luna-floating-message {
+    animation: none;
+  }
+
+  .luna-widget-trigger {
+    transition: none;
+  }
+}

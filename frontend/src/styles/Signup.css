@@ -1,3 +1,4 @@
+
 /* Layout */
 .signup-page {
   display: flex;
@@ -7,7 +8,7 @@
   background: #cfcccc;
 }
 
-/* Left Side - Illustration Placeholder */
+/* Left Side - Illustration */
 .signup-left {
   flex: 1;
   background-color: #ffffff;
@@ -120,7 +121,6 @@
 /* Yellow CTA Button */
 .signup-btn {
   background-color: #FFD64E;
-  /* Matched to homepage CTA */
   border: 2px solid #222;
   border-radius: 40px;
   padding: 18px;
@@ -182,12 +182,34 @@
 
 /* Responsive */
 @media (max-width: 900px) {
+
+  .signup-card h2 {
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    margin-bottom: 14px;
+  }
+
+  .signup-card p {
+    font-size: 14px;
+    margin-bottom: 28px;
+  }
   .signup-page {
     flex-direction: column;
     height: auto;
+    min-height: 100vh;
   }
 
+  /* Hide illustration on mobile and tablet */
   .signup-left {
-    min-height: 300px;
+    display: none;
+  }
+
+  .signup-right {
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 20px 24px;
+    align-items: flex-start;
   }
 }

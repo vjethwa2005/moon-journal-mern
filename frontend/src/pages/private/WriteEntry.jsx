@@ -1,11 +1,19 @@
-import { useState, useContext, useEffect } from "react";
+
+import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import NavbarPrivate from "../../components/NavbarPrivate";
 import { JournalContext } from "../../context/JournalContext";
 import { SettingsContext } from "../../context/SettingsContext";
-import NavbarPrivate from "../../components/NavbarPrivate";
 import "../../styles/WriteEntry.css";
 
-const moods = ["Calm 🌙", "Happy ✨", "Anxious ☁️", "Tired 🌘", "Grateful 🌟", "Sad 🌧️"];
+const moods = [
+    "Calm 🌙",
+    "Happy ✨",
+    "Anxious ☁️",
+    "Tired 🌘",
+    "Grateful 🌟",
+    "Sad 🌧️"
+];
 
 const prompts = [
     "What made you smile today?",
@@ -21,44 +29,77 @@ const WriteEntry = () => {
     const [mood, setMood] = useState("Calm 🌙");
     const [date, setDate] = useState("");
     const [currentPrompt, setCurrentPrompt] = useState("");
+    const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
 
     const { addEntry } = useContext(JournalContext);
     const { showPrompts } = useContext(SettingsContext);
+
     const navigate = useNavigate();
 
     useEffect(() => {
-        // Auto-set the date to today (YYYY-MM-DD for standard input)
-        const today = new Date().toISOString().split('T')[0];
+        const today = new Date().toISOString().split("T")[0];
         setDate(today);
 
-        // Pick a random prompt
         if (showPrompts) {
-            setCurrentPrompt(prompts[Math.floor(Math.random() * prompts.length)]);
+            setCurrentPrompt(
+                prompts[Math.floor(Math.random() * prompts.length)]
+            );
         }
     }, [showPrompts]);
 
-    const handleSave = (e) => {
+    // Save the entry
+    const handleSave = async (e) => {
         e.preventDefault();
-        if (!content.trim()) return;
 
-        addEntry({ content, mood, date });
-        navigate("/dashboard");
+        if (!content.trim()) {
+            setSaveError("Please write something before saving.");
+            return;
+        }
+
+        try {
+            setSaving(true);
+            setSaveError("");
+
+            await addEntry({
+                content: content.trim(),
+                mood,
+                date
+            });
+
+            // Navigate only after successful saving
+            navigate("/dashboard");
+
+        } catch (err) {
+            setSaveError(
+                err.message || "Something went wrong while saving."
+            );
+        } finally {
+            setSaving(false);
+        }
     };
 
     return (
         <>
             <NavbarPrivate />
+
             <div className="write-page">
                 <div className="write-container">
+
                     <header className="write-header">
                         <h2>New Entry</h2>
-                        <p className="write-subtitle">Let your thoughts flow...</p>
+                        <p className="write-subtitle">
+                            Let your thoughts flow...
+                        </p>
                     </header>
 
                     <form onSubmit={handleSave} className="write-form">
+
                         <div className="write-meta">
+
                             <div className="input-group">
                                 <label>Date</label>
+
                                 <input
                                     type="date"
                                     value={date}
@@ -69,12 +110,19 @@ const WriteEntry = () => {
 
                             <div className="input-group">
                                 <label>Mood</label>
-                                <select value={mood} onChange={(e) => setMood(e.target.value)}>
+
+                                <select
+                                    value={mood}
+                                    onChange={(e) => setMood(e.target.value)}
+                                >
                                     {moods.map(m => (
-                                        <option key={m} value={m}>{m}</option>
+                                        <option key={m} value={m}>
+                                            {m}
+                                        </option>
                                     ))}
                                 </select>
                             </div>
+
                         </div>
 
                         {showPrompts && currentPrompt && (
@@ -89,13 +137,37 @@ const WriteEntry = () => {
                             value={content}
                             onChange={(e) => setContent(e.target.value)}
                             required
-                        ></textarea>
+                        />
+
+                        {saveError && (
+                            <p className="save-error">
+                                {saveError}
+                            </p>
+                        )}
 
                         <div className="write-actions">
-                            <button type="button" className="btn-cancel" onClick={() => navigate("/dashboard")}>Cancel</button>
-                            <button type="submit" className="btn-save">Save Entry</button>
+
+                            <button
+                                type="button"
+                                className="btn-cancel"
+                                onClick={() => navigate("/dashboard")}
+                                disabled={saving}
+                            >
+                                Cancel
+                            </button>
+
+                            <button
+                                type="submit"
+                                className="btn-save"
+                                disabled={saving}
+                            >
+                                {saving ? "Saving..." : "Save Entry"}
+                            </button>
+
                         </div>
+
                     </form>
+
                 </div>
             </div>
         </>

@@ -1,3 +1,4 @@
+/* eslint-disable no-undef */
 const mongoose = require('mongoose');
 
 const userSchema = new mongoose.Schema({
@@ -7,8 +8,8 @@ const userSchema = new mongoose.Schema({
     photo: { type: String, default: "" }
 }, {
     timestamps: true,
-    collection: 'users', // Reverting to original collection name for entry linkage
-    autoIndex: false    // Prevent blocking on index creation
+    collection: 'users',
+    autoIndex: false
 });
 
 module.exports = mongoose.model('User', userSchema);

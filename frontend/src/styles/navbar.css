@@ -1,18 +1,20 @@
+
+/* =================================
+   DEFAULT - LAPTOP / DESKTOP
+================================= */
+
 .navbar {
   width: 100%;
   height: 70px;
-
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-
 .navbar-container {
   width: 100%;
   max-width: 1200px;
   padding: 0 32px;
-
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -22,6 +24,8 @@
   font-size: 32px;
   letter-spacing: -1px;
   font-family: "MuseoModerno", sans-serif;
+  text-decoration:none;
+  color:#000;
 }
 
 .navbar-btns {
@@ -60,7 +64,6 @@
 
 .navbar-btns a.signup {
   background-color: #FFD64E;
-  /* Matched to Hero CTA Yellow */
   border-left: 1px solid #000;
   border-radius: 999px;
 }
@@ -70,14 +73,146 @@
   color: #000;
 }
 
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #f4c542;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  cursor: pointer;
+/* Hide hamburger on desktop */
+
+.hamburger {
+  display: none;
+}
+
+
+/* =================================
+   TABLET - 768px to 1024px
+================================= */
+
+@media screen and (max-width: 1024px) {
+
+  .navbar-container {
+    padding: 0 24px;
+  }
+
+  .navbar-logo {
+    font-size: 27px;
+  }
+
+  .navbar-btns ul {
+    gap: 12px;
+  }
+
+  .navbar-btns li a {
+    font-size: 16px;
+    padding: 9px 13px;
+  }
+
+}
+
+
+/* =================================
+   MOBILE - 767px and below
+================================= */
+
+@media screen and (max-width: 767px) {
+
+  .navbar {
+    height: 70px;
+    position: relative;
+    z-index: 100;
+  }
+
+  .navbar-container {
+    padding: 0 20px;
+    position: relative;
+  }
+
+  .navbar-logo {
+    font-size: 25px;
+  }
+
+  /* Hamburger button */
+
+  .hamburger {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: #000;
+    padding: 5px;
+  }
+
+  /* Mobile navigation menu */
+
+  .navbar-btns-container {
+    display: none;
+    position: absolute;
+    top: 55px;
+    left: 0;
+    width: 100%;
+    padding: 16px 20px;
+    box-sizing: border-box;
+    background-color: #fffaf3;
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Show menu when hamburger is clicked */
+
+  .navbar-btns-container.active {
+    display: block;
+  }
+
+  .navbar-btns {
+    border: none;
+    border-radius: 0;
+  }
+
+  .navbar-btns ul {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .navbar-btns li {
+    width: 100%;
+  }
+
+  .navbar-btns li a {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+  }
+
+  .navbar-btns a.signup {
+    border-left: none;
+    text-align: center;
+    margin-top: 5px;
+  }
+
+}
+
+
+/* =================================
+   SMALL PHONE - 480px and below
+================================= */
+
+@media screen and (max-width: 480px) {
+
+  .navbar-container {
+    padding: 0 16px;
+  }
+
+  .navbar-logo {
+    font-size: 22px;
+  }
+
+  .hamburger {
+    font-size: 25px;
+  }
+
+  .navbar-btns-container {
+    padding: 12px 16px;
+  }
+
 }

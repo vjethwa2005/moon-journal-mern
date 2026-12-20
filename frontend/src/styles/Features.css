@@ -1,32 +1,36 @@
+
 .features-container {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 100px;
-  background:#ffffff;
+  gap: 50px;
+
+  width: 100%;
+  max-width: 1440px;
   min-height: 100vh;
-  /* width: 100%; */
-  max-width: 90vw;
-  margin-left: 65px;
-  gap:50px;
+  margin: 0 auto;
+  padding: 60px 100px;
+
+  box-sizing: border-box;
+  background: #ffffff;
 }
 
 .features-left {
   flex: 1;
+  min-width: 0;
 }
 
 .features-heading {
   font-size: 36px;
-  font-family: Montserrat;
+  font-family: Montserrat, sans-serif;
   font-weight: 500;
   color: #3b2b2b;
   margin-bottom: 40px;
-  flex: 999;
 }
 
 .features-grid {
   display: grid;
-  grid-template-columns: repeat(3, 200px);
+  grid-template-columns: repeat(3, minmax(0, 200px));
   gap: 25px;
 }
 
@@ -38,11 +42,11 @@
   font-size: 20px;
   cursor: pointer;
   transition: all 0.3s ease;
-  font-family: Montserrat;
+  font-family: Montserrat, sans-serif;
 }
 
 .feature:hover {
-  transform:rotateZ(5deg);
+  transform: rotateZ(5deg);
 }
 
 .pink {
@@ -59,15 +63,17 @@
   flex: 1;
   display: flex;
   justify-content: center;
+  align-items: center;
   position: relative;
+  min-width: 0;
 }
 
 .features-right::before {
   content: "";
   position: absolute;
-
   width: 400px;
   height: 400px;
+  max-width: 100%;
 
   background: radial-gradient(
     circle,
@@ -83,6 +89,110 @@
 .features-right img {
   width: 300px;
   max-width: 100%;
+  height: auto;
   position: relative;
   z-index: 1;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .features-container {
+    padding: 60px 45px;
+    gap: 30px;
+  }
+
+  .features-heading {
+    font-size: 30px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 200px));
+    gap: 20px;
+  }
+
+  .feature {
+    font-size: 17px;
+  }
+
+  .features-right img {
+    width: 260px;
+  }
+
+  .features-right::before {
+    width: 330px;
+    height: 330px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .features-container {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px;
+    gap: 40px;
+    min-height: auto;
+  }
+
+  .features-left {
+    width: 100%;
+  }
+
+  .features-heading {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .feature {
+    font-size: 16px;
+    padding: 15px 10px;
+  }
+
+  .features-right {
+    width: 80%;
+  }
+
+  .features-right img {
+    width: 150px;
+  }
+
+  .features-right::before {
+    width: 280px;
+    height: 280px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .features-container {
+    padding: 45px 18px;
+  }
+
+  .features-heading {
+    font-size: 24px;
+  }
+
+  .features-grid {
+    gap: 12px;
+  }
+
+  .feature {
+    font-size: 14px;
+    padding: 13px 8px;
+  }
+
+  .features-right img {
+    width: 210px;
+  }
+
+  .features-right::before {
+    width: 240px;
+    height: 240px;
+  }
 }

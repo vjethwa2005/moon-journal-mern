@@ -2,9 +2,9 @@ import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiFetch } from "../../api";
 import journalImg from "../../assets/images/journal2.png";
+import Navbar1 from "../../components/Navbar1";
 import { AuthContext } from "../../context/AuthContext";
 import "../../styles/Signup.css";
-
 const Signup = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -36,71 +36,74 @@ const Signup = () => {
   };
 
   return (
-    <div className="signup-page">
-      <div className="signup-left">
-        <div className="signup-illustration-placeholder">
-          <img src={journalImg} alt="Moon Journal Notebook" className="signup-image" />
+    <>
+      <Navbar1/>
+      <div className="signup-page">
+        <div className="signup-left">
+          <div className="signup-illustration-placeholder">
+            <img src={journalImg} alt="Moon Journal Notebook" className="signup-image" />
+          </div>
         </div>
-      </div>
 
-      <div className="signup-right">
-        <div className="signup-card">
-          <h2>Start your journey<br />to clarity.</h2>
-          <p>Capture your thoughts, track your emotions, and discover the patterns of your life in one beautiful space.</p>
+        <div className="signup-right">
+          <div className="signup-card">
+            <h2>Start your journey to clarity.</h2>
+            <p>Capture your thoughts, track your emotions, and discover the patterns of your life in one beautiful space.</p>
 
-          <form onSubmit={handleSubmit}>
-            <div className="input-field">
-              <label>FULL NAME</label>
-              <div className="input-wrapper">
-                <input
-                  type="text"
-                  placeholder="John Doe"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
-                <span className="icon">👤</span>
+            <form onSubmit={handleSubmit}>
+              <div className="input-field">
+                <label>FULL NAME</label>
+                <div className="input-wrapper">
+                  <input
+                    type="text"
+                    placeholder="John Doe"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                  <span className="icon">👤</span>
+                </div>
               </div>
-            </div>
 
-            <div className="input-field">
-              <label>EMAIL ADDRESS</label>
-              <div className="input-wrapper">
-                <input
-                  type="email"
-                  placeholder="name@email.com"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
-                <span className="icon">✉️</span>
+              <div className="input-field">
+                <label>EMAIL ADDRESS</label>
+                <div className="input-wrapper">
+                  <input
+                    type="email"
+                    placeholder="name@email.com"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  <span className="icon">✉️</span>
+                </div>
               </div>
-            </div>
 
-            <div className="input-field">
-              <label>PASSWORD</label>
-              <div className="input-wrapper">
-                <input
-                  type="password"
-                  placeholder="••••••••"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-                <span className="icon">🔒</span>
+              <div className="input-field">
+                <label>PASSWORD</label>
+                <div className="input-wrapper">
+                  <input
+                    type="password"
+                    placeholder="••••••••"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <span className="icon">🔒</span>
+                </div>
               </div>
-            </div>
 
-            <button type="submit" className="signup-btn">
-              Create Account <span>→</span>
-            </button>
-          </form>
-          <div className="login-link">
-            Already have an account? <Link to="/login">Log in</Link>
+              <button type="submit" className="signup-btn">
+                Create Account <span>→</span>
+              </button>
+            </form>
+            <div className="login-link">
+              Already have an account? <Link to="/login">Log in</Link>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
