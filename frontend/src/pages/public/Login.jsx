@@ -2,6 +2,7 @@ import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { apiFetch } from "../../api";
 import journalImg from "../../assets/images/journal2.png";
+import Navbar1 from "../../components/Navbar1";
 import { AuthContext } from "../../context/AuthContext";
 import "../../styles/Signup.css";
 const Login = () => {
@@ -29,6 +30,8 @@ const Login = () => {
     };
 
     return (
+        <>
+        <Navbar1/>
         <div className="signup-page">
             <div className="signup-left">
                 <div className="signup-illustration-placeholder">
@@ -81,6 +84,7 @@ const Login = () => {
                 </div>
             </div>
         </div>
+    </>
     );
 };
 

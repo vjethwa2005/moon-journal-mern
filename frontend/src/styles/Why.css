@@ -1,19 +1,25 @@
+
 .why-container {
+  width: 100%;
+  max-width: 1440px;
   min-height: 100vh;
-  max-width: 90vw;
+  margin: 0 auto;
+  padding: 60px 100px;
+  box-sizing: border-box;
+
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 0 100px;
-  gap:20px;
+  gap: 40px;
 }
 
-/* The vertical line */
+/* Decorative vertical line */
 .line-decor {
   position: relative;
+  flex-shrink: 0;
   width: 2px;
-  background-color: #3b2b2b;
   height: 180px;
+  background-color: #3b2b2b;
 }
 
 /* Top dot */
@@ -40,18 +46,127 @@
   border-radius: 50%;
 }
 
-.why-text{
-  font-family: Montserrat;
-  position: relative;
-  left:-10%;
-  width: 40%;
+/* Text */
+.why-text {
+  font-family: Montserrat, sans-serif;
+  width: 45%;
 }
 
-.why-text h2{
+.why-text h2 {
   font-size: 36px;
+  font-weight: 500;
+  color: #3b2b2b;
 }
 
-.why-text p{
+.why-text p {
   font-size: 20px;
-  font-family: montserrat;
+  line-height: 1.7;
+  font-family: Montserrat, sans-serif;
+  color: #3b2b2b;
+}
+
+/* Image */
+.why-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+}
+
+.why-image img {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .why-container {
+    padding: 60px 45px;
+    gap: 30px;
+  }
+
+  .why-text {
+    width: 45%;
+  }
+
+  .why-text h2 {
+    font-size: 30px;
+  }
+
+  .why-text p {
+    font-size: 17px;
+  }
+
+  .why-image img {
+    width: 250px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .why-container {
+    min-height: auto;
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 24px;
+    gap: 25px;
+  }
+
+  /* Change vertical line into horizontal line */
+  .line-decor {
+    width: 80px;
+    height: 1px;
+  }
+
+  .line-decor::before {
+    top: -4px;
+    left: -6px;
+  }
+
+  .line-decor::after {
+    top: -4px;
+    bottom: auto;
+    left: auto;
+    right: -6px;
+  }
+
+  .why-text {
+    width: 100%;
+  }
+
+  .why-text h2 {
+    font-size: 28px;
+  }
+
+  .why-text p {
+    font-size: 16px;
+  }
+
+  .why-image img {
+    width: 150px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .why-container {
+    padding: 45px 18px;
+    gap: 20px;
+  }
+
+  .why-text h2 {
+    font-size: 24px;
+  }
+
+  .why-text p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .why-image img {
+    width: 140px;
+  }
 }
