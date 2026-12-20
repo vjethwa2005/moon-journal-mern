@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
-import "../../styles/LunaWidget.css";
+import "../../styles/lunaWidget.css";
 
 const LunaWidget = () => {
   const [showMessage, setShowMessage] = useState(false);
