@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { apiFetch } from "../../api";
 import "../../styles/LunaChat.css";
+
 const LunaChat = () => {
   const [messages, setMessages] = useState([
     {
@@ -65,9 +66,25 @@ const LunaChat = () => {
         })
       });
 
+      // Read the server response as text
       const responseText = await res.text();
 
-      const data = JSON.parse(responseText);
+      console.log("Status:", res.status);
+      console.log("URL:", res.url);
+      console.log("Response:", responseText);
+
+      // Convert response into JSON
+      let data;
+
+      try {
+        data = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "The server returned HTML instead of JSON. Check your backend URL and /api/chat route."
+        );
+      }
+
+      // Check for server errors
       if (!res.ok) {
         throw new Error(
           data.message || "Failed to contact Luna"
@@ -115,7 +132,7 @@ const LunaChat = () => {
 
         {/* Chat Messages */}
         <div className="luna-messages" aria-live="polite">
-          
+
           {messages.map((msg, index) => (
             <div
               key={index}
@@ -132,7 +149,6 @@ const LunaChat = () => {
               )}
             </div>
           ))}
-
 
           {loading && (
             <div className="luna-message assistant">
