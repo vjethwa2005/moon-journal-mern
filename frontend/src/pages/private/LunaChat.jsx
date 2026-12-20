@@ -65,8 +65,9 @@ const LunaChat = () => {
         })
       });
 
-      const data = await res.json();
+      const responseText = await res.text();
 
+      const data = JSON.parse(responseText);
       if (!res.ok) {
         throw new Error(
           data.message || "Failed to contact Luna"
